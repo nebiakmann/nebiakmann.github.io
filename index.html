@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magzilla – Nebi Akmann</title>
+<meta name="description" content="Magzilla: grab the whole city with your magnet, grow huge and beat giant bosses. Free on iPhone and Android.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Magzilla">
+<meta property="og:description" content="Grab the whole city with your magnet! Free on iPhone and Android.">
+<meta property="og:image" content="https://nebiakmann.github.io/img/icon.jpg">
+<style>
+  :root {
+    --bg: #1b1240; --panel: #271b63; --panel2: #33247a; --fg: #ffffff; --muted: #c9c2ef;
+    --accent: #ffc531; --green: #3ccf5a; --line: rgba(255,255,255,.12);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+  .brand { font-weight: 700; color: var(--muted); font-size: .95rem; letter-spacing: .02em; }
+  .langs { display: flex; gap: 6px; }
+  .langs button { font: inherit; font-size: .9rem; font-weight: 600; color: var(--muted); background: transparent;
+                  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--panel2); color: var(--fg); border-color: transparent; }
+
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 28px 0 36px; }
+  .hero img { width: 148px; height: 148px; border-radius: 34px; box-shadow: 0 12px 32px rgba(0,0,0,.45); display: block; }
+  h1 { margin: 0; font-size: 2.6rem; line-height: 1.1; letter-spacing: .01em; }
+  .tagline { margin: 8px 0 0; font-size: 1.2rem; color: var(--accent); font-weight: 700; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .store { display: inline-flex; flex-direction: column; justify-content: center; min-width: 190px; padding: 10px 18px;
+           border-radius: 14px; background: #000; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.28);
+           line-height: 1.2; }
+  .store small { font-size: .75rem; opacity: .85; }
+  .store strong { font-size: 1.15rem; }
+  .store:hover, .store:focus-visible { border-color: var(--accent); }
+
+  .about { background: var(--panel); border-radius: 22px; padding: 24px 26px; }
+  .about h2 { margin: 0 0 8px; font-size: 1.3rem; }
+  .about p { margin: 0 0 10px; color: var(--muted); }
+  .about ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
+  .about li { margin: 4px 0; }
+  .about li strong { color: var(--fg); }
+
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 28px 0; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; aspect-ratio: 590 / 1279; border-radius: 18px; display: block;
+               box-shadow: 0 10px 26px rgba(0,0,0,.4); background: var(--panel); }
+  .shots figcaption { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: .95rem; }
+  footer p { margin: 4px 0; }
+
+  /* Dil: varsayılan İngilizce; html[lang=tr] Türkçeyi gösterir. Betik yoksa iki dil birlikte görünür. */
+  html.js [data-l] { display: none; }
+  html.js[lang="en"] [data-l="en"], html.js[lang="tr"] [data-l="tr"] { display: revert; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 18px; padding-top: 12px; }
+    .hero img { width: 120px; height: 120px; border-radius: 28px; margin: 0 auto; }
+    h1 { font-size: 2.1rem; }
+    .stores { justify-content: center; }
+    .store { min-width: 0; flex: 1 1 150px; }
+    .about { padding: 20px; }
+    .shots { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+             margin: 0 -20px; padding: 24px 20px; }
+    .shots figure { scroll-snap-align: center; }
+  }
+</style>
+<script>
+  (function () {
+    var d = document.documentElement, saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var lang = saved || ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+    d.className = "js"; d.lang = lang;
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Nebi Akmann</span>
+    <nav class="langs" aria-label="Language / Dil">
+      <button type="button" data-set="en">English</button>
+      <button type="button" data-set="tr">Türkçe</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="img/icon.jpg" width="148" height="148" alt="Magzilla icon">
+    <div>
+      <h1>Magzilla</h1>
+      <p class="tagline"><span data-l="en">Grab the whole city with your magnet!</span><span data-l="tr">Şehri mıknatısla topla!</span></p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6840270999">
+          <small data-l="en">Download on the</small><small data-l="tr">İndirin:</small>
+          <strong>App Store</strong>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.nebiakmann.magzilla">
+          <small data-l="en">Get it on</small><small data-l="tr">Hemen edinin:</small>
+          <strong>Google Play</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" data-l="en" lang="en">
+    <h2>About the game</h2>
+    <p>Magzilla is a casual action game for iPhone and Android. Steer a giant magnet through a colorful city and pull in everything around you: cones, cars, buses and more. The more you collect, the bigger your magnet grows and the larger the objects it can grab.</p>
+    <ul>
+      <li><strong>Collect and grow</strong>: build combos, chase hot zones and race the clock.</li>
+      <li><strong>Boss fights</strong>: dash past giant robots and fire your junk pile back at them.</li>
+      <li><strong>Upgrades and magnets</strong>: spend gold on pull power, time and speed, and unlock new magnet skins.</li>
+      <li><strong>Free to play</strong>: no account needed; the game is supported by ads.</li>
+    </ul>
+  </section>
+  <section class="about" data-l="tr" lang="tr">
+    <h2>Oyun hakkında</h2>
+    <p>Magzilla, iPhone ve Android için hızlı ve eğlenceli bir aksiyon oyunu. Dev bir mıknatısı rengârenk bir şehirde gezdir ve etrafındaki her şeyi kendine çek: dubalar, arabalar, otobüsler ve daha fazlası. Topladıkça mıknatısın büyür, daha büyük nesneleri çekebilir hale gelirsin.</p>
+    <ul>
+      <li><strong>Topla ve büyü</strong>: kombo yap, sıcak bölgeleri kovala, süreye karşı yarış.</li>
+      <li><strong>Boss savaşları</strong>: dev robotlardan atılarak kaç, topladığın yığını onlara geri fırlat.</li>
+      <li><strong>Yükseltmeler ve mıknatıslar</strong>: altınını çekim gücüne, süreye ve hıza harca, yeni mıknatıs görünümlerinin kilidini aç.</li>
+      <li><strong>Ücretsiz</strong>: hesap gerekmez; oyun reklamlarla desteklenir.</li>
+    </ul>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <figure>
+      <img src="img/gameplay.jpg" width="590" height="1279" loading="lazy" alt="Magzilla gameplay: collecting objects in a hot zone">
+      <figcaption><span data-l="en">Pull in the city</span><span data-l="tr">Şehri kendine çek</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/boss.jpg" width="590" height="1279" loading="lazy" alt="Magzilla boss fight against a giant robot">
+      <figcaption><span data-l="en">Beat giant bosses</span><span data-l="tr">Dev boss'ları yen</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/menu.jpg" width="590" height="1279" loading="lazy" alt="Magzilla main menu">
+      <figcaption><span data-l="en">Upgrade and unlock magnets</span><span data-l="tr">Geliştir, yeni mıknatıslar aç</span></figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <p><a href="https://nebiakmann.github.io/magzilla-privacy/"><span data-l="en">Privacy Policy</span><span data-l="tr">Gizlilik Politikası</span></a></p>
+    <p><span data-l="en">Contact:</span><span data-l="tr">İletişim:</span> <a href="mailto:isnebikmn@gmail.com">isnebikmn@gmail.com</a></p>
+    <p>© 2026 Nebi Akmann</p>
+  </footer>
+</div>
+<script>
+  (function () {
+    var d = document.documentElement, buttons = document.querySelectorAll("[data-set]");
+    function show(lang) {
+      d.lang = lang;
+      for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-set") === lang));
+    }
+    for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener("click", function () {
+      var lang = this.getAttribute("data-set");
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      show(lang);
+    });
+    show(d.lang);
+  })();
+</script>
+</body>
+</html>
